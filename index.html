@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- SEO & Open Graph -->
+  <title>Padmapriya M | BCA Student &amp; Aspiring IT Professional — 3D Portfolio</title>
+  <meta name="description" content="Official 3D interactive developer portfolio of Padmapriya M — BCA Student at Mount Carmel College, Bengaluru, and App Developer / Python Developer Intern skilled in Python, Flask, Java, JavaScript, PHP, React, and Web Technologies." />
+  <meta name="keywords" content="Padmapriya M, BCA Student, Aspiring IT Professional, Python Developer, Flask Developer, Web Developer Portfolio, Mount Carmel College Bengaluru, SraAI Enterprise" />
+  <meta name="author" content="Padmapriya M" />
+  <meta name="theme-color" content="#050809" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Padmapriya M | 3D Interactive Developer Portfolio" />
+  <meta property="og:description" content="BCA Student &amp; Aspiring IT Professional building practical Python, Flask, and interactive web applications." />
+  <meta property="og:image" content="assets/images/profile-portrait.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- Font Awesome 6.5 (for crisp language & tech brand icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="is-loading">
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a class="skip-link" href="#home">Skip to main content</a>
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-orbit">
+        <svg class="preloader-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-progress" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="preloader-monogram">PM</div>
+      </div>
+      <div class="preloader-meta">
+        <span class="preloader-label font-mono">INITIALIZING 3D WORKSPACE</span>
+        <span id="preloaderPercent" class="preloader-percent font-mono">0%</span>
+      </div>
+      <div class="preloader-bar-wrap">
+        <div id="preloaderBar" class="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Background Layers -->
+  <canvas id="bg-three-canvas" class="bg-three-canvas" aria-hidden="true"></canvas>
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-orb orb-1"></div>
+    <div class="mesh-orb orb-2"></div>
+    <div class="mesh-orb orb-3"></div>
+    <div class="bg-grid-pattern"></div>
+    <div class="light-beam beam-1"></div>
+    <div class="light-beam beam-2"></div>
+  </div>
+  <div id="cursorSpotlight" class="cursor-spotlight" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header id="siteHeader" class="site-header">
+    <nav id="mainNav" class="navbar-glass container-xxl" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo magnetic-target" aria-label="Padmapriya M Home">
+        <span class="brand-hex">
+          <span class="brand-initials">PM</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Padmapriya M</span>
+          <span class="brand-tag font-mono">PORTFOLIO // 2026</span>
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="nav-links-wrap d-none d-xl-flex" role="menubar">
+        <span id="navActiveIndicator" class="nav-active-indicator" aria-hidden="true"></span>
+        <a href="#home" class="nav-link-item active" data-section="home" role="menuitem">Home</a>
+        <a href="#about" class="nav-link-item" data-section="about" role="menuitem">About</a>
+        <a href="#skills" class="nav-link-item" data-section="skills" role="menuitem">Skills</a>
+        <a href="#projects" class="nav-link-item" data-section="projects" role="menuitem">Projects</a>
+        <a href="#experience" class="nav-link-item" data-section="experience" role="menuitem">Experience</a>
+        <a href="#education" class="nav-link-item" data-section="education" role="menuitem">Education</a>
+        <a href="#certifications" class="nav-link-item" data-section="certifications" role="menuitem">Certifications</a>
+        <a href="#contact" class="nav-link-item" data-section="contact" role="menuitem">Contact</a>
+      </div>
+
+      <!-- Right Action & Mobile Toggle -->
+      <div class="nav-actions">
+        <a href="assets/resume/resume.pdf" download="Padmapriya_M_Resume.pdf" class="btn-nav-resume d-none d-md-inline-flex magnetic-btn ripple-btn">
+          <i data-lucide="download" class="icon-sm"></i>
+          <span>Resume</span>
+        </a>
+        <button
+          id="mobileMenuToggle"
+          class="mobile-toggle d-xl-none"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Animated Mobile Menu Drawer -->
+    <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+    <aside id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+      <div class="mobile-drawer-header">
+        <div class="brand-logo">
+          <span class="brand-hex"><span class="brand-initials">PM</span></span>
+          <span class="brand-name">Padmapriya M</span>
+        </div>
+        <button id="mobileMenuClose" class="mobile-close-btn" type="button" aria-label="Close navigation menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <nav class="mobile-nav-list">
+        <a href="#home" class="mobile-nav-link active" data-section="home"><span class="font-mono">01</span> Home</a>
+        <a href="#about" class="mobile-nav-link" data-section="about"><span class="font-mono">02</span> About</a>
+        <a href="#skills" class="mobile-nav-link" data-section="skills"><span class="font-mono">03</span> Skills</a>
+        <a href="#projects" class="mobile-nav-link" data-section="projects"><span class="font-mono">04</span> Projects</a>
+        <a href="#experience" class="mobile-nav-link" data-section="experience"><span class="font-mono">05</span> Experience</a>
+        <a href="#education" class="mobile-nav-link" data-section="education"><span class="font-mono">06</span> Education</a>
+        <a href="#certifications" class="mobile-nav-link" data-section="certifications"><span class="font-mono">07</span> Certifications</a>
+        <a href="#contact" class="mobile-nav-link" data-section="contact"><span class="font-mono">08</span> Contact</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="assets/resume/resume.pdf" download="Padmapriya_M_Resume.pdf" class="btn-primary-neon w-100 justify-content-center ripple-btn">
+          <i data-lucide="file-down" class="icon-sm"></i>
+          <span>Download Resume PDF</span>
+        </a>
+      </div>
+    </aside>
+  </header>
+
+  <main id="mainContent">
+    <!-- ===================================================
+         HERO SECTION
+    ==================================================== -->
+    <section id="home" class="hero-section section-observer" aria-label="Introduction">
+      <!-- Dedicated Hero 3D Geometric Visual Canvas Layer -->
+      <div id="hero-3d-stage" class="hero-3d-stage" aria-hidden="true"></div>
+
+      <!-- Floating Decorative Geometric Wireframes -->
+      <div class="floating-geo geo-1 parallax-layer" data-depth="0.18" aria-hidden="true"></div>
+      <div class="floating-geo geo-2 parallax-layer" data-depth="0.28" aria-hidden="true"></div>
+      <div class="floating-geo geo-3 parallax-layer" data-depth="0.12" aria-hidden="true"></div>
+
+      <div class="container-xxl position-relative z-2">
+        <div class="row align-items-center gy-5">
+          <!-- Hero Copy Column -->
+          <div class="col-lg-7 hero-copy-col">
+            <div class="hero-status-badge hero-animate">
+              <span class="status-pulse"></span>
+              <span class="font-mono">BCA STUDENT &bull; MOUNT CARMEL COLLEGE, BENGALURU</span>
+            </div>
+
+            <p class="hero-greeting hero-animate font-mono">HELLO, I&rsquo;M</p>
+
+            <h1 id="heroName" class="hero-title split-chars gradient-text-animated" aria-label="Padmapriya M">
+              PADMAPRIYA M
+            </h1>
+
+            <div class="hero-designation-wrap hero-animate">
+              <span class="designation-prefix font-mono">&gt;_</span>
+              <span id="typedDesignation" class="typed-designation">BCA Student | Aspiring IT Professional</span>
+              <span class="typing-cursor" aria-hidden="true">|</span>
+            </div>
+
+            <p class="hero-intro hero-animate">
+              Motivated BCA student with hands-on experience in <strong>Python, Flask, Java</strong>, and modern web technologies. During my internship at <strong>SraAI Enterprise Pvt Ltd</strong>, I helped build practical automated data-extraction software—turning manual invoice workflows into clean, dependable web applications.
+            </p>
+
+            <div class="hero-cta-group hero-animate">
+              <a href="assets/resume/resume.pdf" download="Padmapriya_M_Resume.pdf" class="btn-primary-neon magnetic-btn ripple-btn">
+                <i data-lucide="download" class="icon-sm"></i>
+                <span>Download Resume</span>
+              </a>
+              <a href="#projects" class="btn-secondary-glass magnetic-btn ripple-btn">
+                <span>Explore Projects</span>
+                <i data-lucide="arrow-down-right" class="icon-sm btn-arrow-icon"></i>
+              </a>
+            </div>
+
+            <!-- Verified Quick Contact & Dynamic Social Links -->
+            <div class="hero-connect-row hero-animate">
+              <span class="connect-label font-mono">CONNECT //</span>
+              <div id="heroSocialLinks" class="hero-social-pills">
+                <a href="mailto:padmaapriyaa988@gmail.com" class="social-pill magnetic-btn" aria-label="Email Padmapriya M" title="Send Email">
+                  <i data-lucide="mail" class="icon-xs"></i>
+                  <span>padmaapriyaa988@gmail.com</span>
+                </a>
+                <button type="button" class="social-pill copy-email-trigger magnetic-btn" data-copy="padmaapriyaa988@gmail.com" aria-label="Copy email address" title="Copy Email Address">
+                  <i data-lucide="copy" class="icon-xs"></i>
+                  <span>Copy Email</span>
+                </button>
+                <a href="tel:+917676379682" class="social-pill magnetic-btn" aria-label="Call Padmapriya M" title="Call +91 7676379682">
+                  <i data-lucide="phone" class="icon-xs"></i>
+                  <span>7676379682</span>
+                </a>
+                <!-- Optional GitHub & LinkedIn links injected automatically via PORTFOLIO_CONFIG if configured -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Holographic Profile & 3D Orbital Column -->
+          <div class="col-lg-5 hero-visual-col">
+            <div class="hero-hologram-wrapper parallax-layer" data-depth="0.14">
+              <!-- Animated Concentric Neon Rings -->
+              <div class="holo-ring holo-ring-outer" aria-hidden="true"></div>
+              <div class="holo-ring holo-ring-mid" aria-hidden="true"></div>
+              <div class="holo-ring holo-ring-inner" aria-hidden="true"></div>
+
+              <!-- 3D Tilt Profile Frame -->
+              <div class="hero-profile-card tilt-card" data-tilt-max="12">
+                <div class="tilt-glow"></div>
+                <div class="profile-avatar-frame">
+                  <img
+                    src="assets/images/profile-portrait.jpg"
+                    alt="Padmapriya M — BCA Student and Software Developer portrait"
+                    class="hero-profile-img"
+                    width="420"
+                    height="420"
+                    loading="eager"
+                  />
+                  <div class="holo-scanline" aria-hidden="true"></div>
+                </div>
+                <div class="hero-holo-caption">
+                  <span class="holo-dot"></span>
+                  <span class="font-mono">APP &amp; PYTHON DEV INTERN</span>
+                </div>
+              </div>
+
+              <!-- Floating Holographic Chips -->
+              <div class="holo-float-chip chip-top-left" aria-hidden="true">
+                <i class="fa-brands fa-python"></i>
+                <div>
+                  <span class="chip-title">Python &amp; Flask</span>
+                  <span class="chip-sub font-mono">SraAI Internship</span>
+                </div>
+              </div>
+
+              <div class="holo-float-chip chip-bottom-right" aria-hidden="true">
+                <i data-lucide="graduation-cap" class="icon-sm"></i>
+                <div>
+                  <span class="chip-title">BCA &rsquo;27 • 84%</span>
+                  <span class="chip-sub font-mono">Mount Carmel College</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Cue -->
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+        <span class="scroll-cue-text font-mono">SCROLL TO EXPLORE</span>
+      </a>
+    </section>
+
+    <!-- ===================================================
+         ABOUT ME SECTION
+    ==================================================== -->
+    <section id="about" class="section-padding section-observer" aria-labelledby="aboutHeading">
+      <div class="container-xxl">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow scramble-text font-mono" data-text="// 01. ABOUT ME">// 01. ABOUT ME</span>
+          <h2 id="aboutHeading" class="section-title word-reveal">Engineering Practical Software With Curiosity &amp; Precision</h2>
+          <div class="section-underline"></div>
+        </div>
+
+        <div class="row align-items-center gy-5 mt-2">
+          <!-- Left: 3D Floating Profile Card -->
+          <div class="col-lg-5 gs-reveal-left">
+            <div class="about-card-stage">
+              <div class="floating-orb-deco" aria-hidden="true"></div>
+              <article class="about-3d-card tilt-card glass-panel" data-tilt-max="10">
+                <div class="tilt-glow"></div>
+                <div class="about-image-mask image-reveal-mask">
+                  <img
+                    src="assets/images/profile-portrait.jpg"
+                    alt="Padmapriya M developer profile visual"
+                    class="about-profile-img"
+                    width="460"
+                    height="460"
+                    loading="lazy"
+                  />
+                  <div class="about-image-overlay">
+                    <span class="badge-neon font-mono">BENGALURU, INDIA</span>
+                  </div>
+                </div>
+
+                <div class="about-card-body">
+                  <div class="about-card-identity">
+                    <h3>Padmapriya M</h3>
+                    <p class="font-mono text-teal">BCA Student &amp; App / Python Developer Intern</p>
+                  </div>
+
+                  <div class="about-languages-block">
+                    <span class="mini-label font-mono">SPOKEN LANGUAGES</span>
+                    <div class="tag-cloud">
+                      <span class="tech-chip">English</span>
+                      <span class="tech-chip">Kannada</span>
+                      <span class="tech-chip">Tamil</span>
+                      <span class="tech-chip">Hindi</span>
+                    </div>
+                  </div>
+
+                  <div class="about-languages-block mt-3">
+                    <span class="mini-label font-mono">CORE SOFT SKILLS</span>
+                    <div class="tag-cloud">
+                      <span class="tech-chip subtle">Problem-Solving</span>
+                      <span class="tech-chip subtle">Communication</span>
+                      <span class="tech-chip subtle">Teamwork</span>
+                      <span class="tech-chip subtle">Adaptability</span>
+                      <span class="tech-chip subtle">Time Management</span>
+                      <span class="tech-chip subtle">Quick Learning</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right: Narrative & Factual Highlights -->
+          <div class="col-lg-7 gs-reveal-right">
+            <div class="about-narrative glass-panel">
+              <div class="narrative-block">
+                <h3 class="narrative-subtitle"><i data-lucide="user-check" class="icon-sm text-teal"></i> Professional Introduction</h3>
+                <p>
+                  I am a dedicated Bachelor of Computer Applications (BCA) student at <strong>Mount Carmel College, Bengaluru</strong> (graduating 2027 with a current score of <strong>84%</strong>), focused on transforming academic foundations into real-world software solutions.
+                </p>
+              </div>
+
+              <div class="narrative-block">
+                <h3 class="narrative-subtitle"><i data-lucide="code-2" class="icon-sm text-teal"></i> Technical &amp; Internship Experience</h3>
+                <p>
+                  With strong grounding in <strong>Python, Java, JavaScript, PHP, C/C++, React, Flask</strong>, and core Computer Science concepts (<strong>Data Structures</strong> and <strong>Object-Oriented Programming</strong>), I gained industry experience as an <strong>App Developer / Python Developer Intern at SraAI Enterprise Pvt Ltd</strong> (June 2026 – November 2026). There, I worked on a web-based <em>Purchase Bill and Sales Invoice Data Extraction System</em> designed to reduce manual data entry for small businesses.
+                </p>
+              </div>
+
+              <div class="narrative-block">
+                <h3 class="narrative-subtitle"><i data-lucide="compass" class="icon-sm text-teal"></i> Career Interests &amp; Goals</h3>
+                <p>
+                  My technical interests span backend automation with Python &amp; Flask, full-stack web engineering, interactive browser applications, and computer networking fundamentals. I aim to join collaborative engineering teams where I can apply sharp problem-solving skills, keep learning modern architectures, and ship reliable software.
+                </p>
+              </div>
+
+              <!-- Factual Resume Metrics Bento -->
+              <div class="about-metrics-grid">
+                <div class="metric-box tilt-card" data-tilt-max="8">
+                  <span class="metric-value gradient-text-static font-mono">84%</span>
+                  <span class="metric-label">Current BCA Aggregate</span>
+                  <span class="metric-sub">Mount Carmel College</span>
+                </div>
+                <div class="metric-box tilt-card" data-tilt-max="8">
+                  <span class="metric-value gradient-text-static font-mono">6 Mos</span>
+                  <span class="metric-label">Industry Internship</span>
+                  <span class="metric-sub">SraAI Enterprise Pvt Ltd</span>
+                </div>
+                <div class="metric-box tilt-card" data-tilt-max="8">
+                  <span class="metric-value gradient-text-static font-mono">95%</span>
+                  <span class="metric-label">10th Board Academic</span>
+                  <span class="metric-sub">89% in 12th Standard</span>
+                </div>
+                <div class="metric-box tilt-card" data-tilt-max="8">
+                  <span class="metric-value gradient-text-static font-mono">4</span>
+                  <span class="metric-label">Languages Spoken</span>
+                  <span class="metric-sub">EN &bull; KN &bull; TA &bull; HI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         INTERACTIVE SKILLS SECTION
+    ==================================================== -->
+    <section id="skills" class="section-padding section-observer" aria-labelledby="skillsHeading">
+      <div class="container-xxl">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow scramble-text font-mono" data-text="// 02. TECHNICAL ARSENAL">// 02. TECHNICAL ARSENAL</span>
+          <h2 id="skillsHeading" class="section-title word-reveal">Languages, Frameworks &amp; Engineering Stack</h2>
+          <p class="section-subtitle">
+            Skills directly verified from coursework, certifications, and software development internship work. Filter by domain to explore.
+          </p>
+          <div class="section-underline"></div>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="filter-bar gs-reveal" role="tablist" aria-label="Skill categories">
+          <button type="button" class="filter-pill active ripple-btn" data-skill-filter="all" role="tab" aria-selected="true">All Stack</button>
+          <button type="button" class="filter-pill ripple-btn" data-skill-filter="languages" role="tab" aria-selected="false" title="Programming Languages">Programming Languages</button>
+          <button type="button" class="filter-pill ripple-btn" data-skill-filter="frontend" role="tab" aria-selected="false" title="Frontend Technologies">Frontend</button>
+          <button type="button" class="filter-pill ripple-btn" data-skill-filter="backend" role="tab" aria-selected="false" title="Backend Technologies">Backend</button>
+          <button type="button" class="filter-pill ripple-btn" data-skill-filter="frameworks" role="tab" aria-selected="false" title="Frameworks and Libraries">Frameworks &amp; Libraries</button>
+          <button type="button" class="filter-pill ripple-btn" data-skill-filter="data" role="tab" aria-selected="false" title="Data and Analytics Tools">Data Tools</button>
+          <button type="button" class="filter-pill ripple-btn" data-skill-filter="tools" role="tab" aria-selected="false" title="Development Tools, OS & Core CS">Dev Tools &amp; Core CS</button>
+        </div>
+
+        <!-- Dynamic Interactive 3D Skill Cards Grid (populated/enhanced via JS for clean filtering + progressive fallback) -->
+        <div id="skillsGrid" class="skills-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         PROJECTS SHOWCASE SECTION
+    ==================================================== -->
+    <section id="projects" class="section-padding section-observer" aria-labelledby="projectsHeading">
+      <div class="container-xxl">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow scramble-text font-mono" data-text="// 03. FEATURED WORK">// 03. FEATURED WORK</span>
+          <h2 id="projectsHeading" class="section-title word-reveal">Built Projects &amp; Software Solutions</h2>
+          <p class="section-subtitle">
+            Real-world web applications developed during my internship and academic studies—focused on automation, clean logic, and interactive user experiences.
+          </p>
+          <div class="section-underline"></div>
+        </div>
+
+        <!-- Project Filters & Horizontal Gallery Controls -->
+        <div class="projects-toolbar gs-reveal">
+          <div class="filter-bar mb-0" role="tablist" aria-label="Project categories">
+            <button type="button" class="filter-pill active ripple-btn" data-project-filter="all" role="tab" aria-selected="true">All Projects (2)</button>
+            <button type="button" class="filter-pill ripple-btn" data-project-filter="python-flask" role="tab" aria-selected="false">Python &amp; Flask</button>
+            <button type="button" class="filter-pill ripple-btn" data-project-filter="web-php" role="tab" aria-selected="false">Web &amp; PHP</button>
+          </div>
+          <div class="gallery-nav-controls d-none d-lg-flex">
+            <button id="projectScrollPrev" type="button" class="gallery-arrow-btn magnetic-btn" aria-label="Scroll projects left">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <button id="projectScrollNext" type="button" class="gallery-arrow-btn magnetic-btn" aria-label="Scroll projects right">
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Horizontal/Responsive Project Gallery -->
+        <div id="projectsTrack" class="projects-gallery-track">
+          <!-- Project 1: Purchase Bill and Sales Invoice Data Extraction System -->
+          <article class="project-card tilt-card glass-panel gs-stagger-project" data-tilt-max="7" data-categories="all python-flask" data-project-id="invoice-extractor">
+            <div class="tilt-glow"></div>
+            <div class="project-media-wrap image-reveal-mask">
+              <img
+                src="assets/images/project-invoice-system.jpg"
+                alt="Purchase Bill and Sales Invoice Data Extraction System interface visualization"
+                class="project-thumb"
+                width="800"
+                height="450"
+                loading="lazy"
+              />
+              <div class="project-media-overlay">
+                <span class="project-badge font-mono">INTERNSHIP PROJECT &bull; SRAAI ENTERPRISE</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-top font-mono">
+                <span>01 // AUTOMATION SYSTEM</span>
+                <span>PYTHON &amp; FLASK</span>
+              </div>
+
+              <h3 class="project-title">Purchase Bill and Sales Invoice Data Extraction System</h3>
+
+              <p class="project-desc">
+                Developed a web application for small businesses to process purchase bills and sales invoices, automatically retrieve relevant invoice fields, simplify data collection, and reduce manual entry.
+              </p>
+
+              <div class="project-tech-tags" aria-label="Technologies used">
+                <button type="button" class="tech-tag-interactive" data-tag-filter="python-flask">Python</button>
+                <button type="button" class="tech-tag-interactive" data-tag-filter="python-flask">Flask</button>
+                <button type="button" class="tech-tag-interactive" data-tag-filter="all">HTML5</button>
+                <button type="button" class="tech-tag-interactive" data-tag-filter="all">CSS3</button>
+              </div>
+
+              <div class="project-actions">
+                <button type="button" class="btn-primary-neon btn-sm-custom view-project-btn magnetic-btn ripple-btn" data-project-id="invoice-extractor">
+                  <i data-lucide="expand" class="icon-xs"></i>
+                  <span>View Details</span>
+                </button>
+                <span class="project-availability-note font-mono">
+                  <i data-lucide="lock" class="icon-xs"></i> Internship Internal Build
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Online Escape Room Game -->
+          <article class="project-card tilt-card glass-panel gs-stagger-project" data-tilt-max="7" data-categories="all web-php" data-project-id="escape-room">
+            <div class="tilt-glow"></div>
+            <div class="project-media-wrap image-reveal-mask">
+              <img
+                src="assets/images/project-escape-room.jpg"
+                alt="Online Escape Room Game interactive browser puzzle interface visualization"
+                class="project-thumb"
+                width="800"
+                height="450"
+                loading="lazy"
+              />
+              <div class="project-media-overlay">
+                <span class="project-badge font-mono">INTERACTIVE WEB GAME &bull; PHP</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-top font-mono">
+                <span>02 // INTERACTIVE GAMEPLAY</span>
+                <span>FRONTEND &amp; PHP</span>
+              </div>
+
+              <h3 class="project-title">Online Escape Room Game</h3>
+
+              <p class="project-desc">
+                Created an interactive browser-based puzzle game where players decode clues, answer logical challenges, and make decisions to unlock and progress through sequential virtual rooms.
+              </p>
+
+              <div class="project-tech-tags" aria-label="Technologies used">
+                <button type="button" class="tech-tag-interactive" data-tag-filter="web-php">PHP</button>
+                <button type="button" class="tech-tag-interactive" data-tag-filter="web-php">HTML5</button>
+                <button type="button" class="tech-tag-interactive" data-tag-filter="web-php">CSS3</button>
+                <button type="button" class="tech-tag-interactive" data-tag-filter="web-php">JavaScript</button>
+              </div>
+
+              <div class="project-actions">
+                <button type="button" class="btn-primary-neon btn-sm-custom view-project-btn magnetic-btn ripple-btn" data-project-id="escape-room">
+                  <i data-lucide="expand" class="icon-xs"></i>
+                  <span>View Details</span>
+                </button>
+                <span class="project-availability-note font-mono">
+                  <i data-lucide="terminal" class="icon-xs"></i> Academic Interactive Build
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         EXPERIENCE TIMELINE SECTION
+    ==================================================== -->
+    <section id="experience" class="section-padding section-observer" aria-labelledby="experienceHeading">
+      <div class="container-xxl">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow scramble-text font-mono" data-text="// 04. EXPERIENCE">// 04. EXPERIENCE</span>
+          <h2 id="experienceHeading" class="section-title word-reveal">Professional Internship Journey</h2>
+          <div class="section-underline"></div>
+        </div>
+
+        <div class="timeline-wrapper">
+          <!-- Animated Vertical Line Drawn on Scroll -->
+          <div class="timeline-track" aria-hidden="true">
+            <div id="timelineDrawLine" class="timeline-draw-line"></div>
+          </div>
+
+          <!-- Experience Node 1 -->
+          <div class="timeline-item gs-timeline-item">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="marker-core"></span>
+              <span class="marker-pulse"></span>
+            </div>
+
+            <article class="timeline-card tilt-card glass-panel" data-tilt-max="6">
+              <div class="tilt-glow"></div>
+              <div class="timeline-card-header">
+                <div>
+                  <span class="timeline-duration badge-neon font-mono">
+                    <i data-lucide="calendar" class="icon-xs"></i>
+                    1 June 2026 &ndash; 30 November 2026
+                  </span>
+                  <h3 class="timeline-role">App Developer / Python Developer Intern</h3>
+                  <p class="timeline-company">
+                    <i data-lucide="building-2" class="icon-sm text-teal"></i>
+                    SraAI Enterprise Pvt Ltd
+                  </p>
+                </div>
+                <span class="timeline-type font-mono">6 MONTHS &bull; INTERNSHIP</span>
+              </div>
+
+              <div class="timeline-body">
+                <p class="timeline-lead">
+                  Contributed to practical business automation software as part of an engineering internship focused on Python web application development.
+                </p>
+                <ul class="timeline-responsibilities">
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-xs text-teal"></i>
+                    <span>Worked on a web-based <strong>Purchase Bill and Sales Invoice Data Extraction System</strong> tailored for small businesses.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-xs text-teal"></i>
+                    <span>Used <strong>Python and Flask</strong> to develop the application and support accurate extraction of relevant invoice information.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="check-circle-2" class="icon-xs text-teal"></i>
+                    <span>Contributed to simplifying invoice data collection and significantly reducing the need for manual entry.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="timeline-footer">
+                <span class="mini-label font-mono">TECHNOLOGIES APPLIED:</span>
+                <div class="tag-cloud">
+                  <span class="tech-chip">Python</span>
+                  <span class="tech-chip">Flask</span>
+                  <span class="tech-chip">HTML5</span>
+                  <span class="tech-chip">CSS3</span>
+                  <span class="tech-chip">Web App Architecture</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         EDUCATION SECTION
+    ==================================================== -->
+    <section id="education" class="section-padding section-observer" aria-labelledby="educationHeading">
+      <div class="container-xxl">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow scramble-text font-mono" data-text="// 05. EDUCATION">// 05. EDUCATION</span>
+          <h2 id="educationHeading" class="section-title word-reveal">Academic Foundation</h2>
+          <div class="section-underline"></div>
+        </div>
+
+        <div class="row gy-4">
+          <!-- BCA -->
+          <div class="col-lg-4 col-md-6 gs-stagger-card">
+            <article class="edu-card tilt-card glass-panel h-100" data-tilt-max="9">
+              <div class="tilt-glow"></div>
+              <div class="edu-card-top">
+                <div class="edu-icon-box animated-icon-box">
+                  <i data-lucide="graduation-cap"></i>
+                </div>
+                <span class="edu-year badge-neon font-mono">2027 (Expected)</span>
+              </div>
+              <h3 class="edu-degree">Bachelor of Computer Applications (BCA)</h3>
+              <p class="edu-institution">Mount Carmel College, Bengaluru</p>
+              <div class="edu-score-pill">
+                <span class="score-label font-mono">SCORE</span>
+                <span class="score-value gradient-text-static font-mono">84%</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- 12th Standard -->
+          <div class="col-lg-4 col-md-6 gs-stagger-card">
+            <article class="edu-card tilt-card glass-panel h-100" data-tilt-max="9">
+              <div class="tilt-glow"></div>
+              <div class="edu-card-top">
+                <div class="edu-icon-box animated-icon-box">
+                  <i data-lucide="book-open"></i>
+                </div>
+                <span class="edu-year badge-neon font-mono">2024</span>
+              </div>
+              <h3 class="edu-degree">12th Standard</h3>
+              <p class="edu-institution">Karnataka State Syllabus</p>
+              <div class="edu-score-pill">
+                <span class="score-label font-mono">SCORE</span>
+                <span class="score-value gradient-text-static font-mono">89%</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- 10th Standard -->
+          <div class="col-lg-4 col-md-12 gs-stagger-card">
+            <article class="edu-card tilt-card glass-panel h-100" data-tilt-max="9">
+              <div class="tilt-glow"></div>
+              <div class="edu-card-top">
+                <div class="edu-icon-box animated-icon-box">
+                  <i data-lucide="award"></i>
+                </div>
+                <span class="edu-year badge-neon font-mono">2022</span>
+              </div>
+              <h3 class="edu-degree">10th Standard</h3>
+              <p class="edu-institution">State Board</p>
+              <div class="edu-score-pill">
+                <span class="score-label font-mono">SCORE</span>
+                <span class="score-value gradient-text-static font-mono">95%</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         CERTIFICATIONS & ADDITIONAL PROFILE SECTION
+    ==================================================== -->
+    <section id="certifications" class="section-padding section-observer" aria-labelledby="certificationsHeading">
+      <div class="container-xxl">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow scramble-text font-mono" data-text="// 06. CERTIFICATIONS &amp; PROFILE">// 06. CERTIFICATIONS &amp; PROFILE</span>
+          <h2 id="certificationsHeading" class="section-title word-reveal">Verified Certifications &amp; Capabilities</h2>
+          <div class="section-underline"></div>
+        </div>
+
+        <div class="row gy-4 align-items-stretch">
+          <!-- Featured Certification Card -->
+          <div class="col-lg-7 gs-reveal-left">
+            <article class="cert-card tilt-card glass-panel h-100" data-tilt-max="7">
+              <div class="tilt-glow"></div>
+              <div class="cert-deco-grid" aria-hidden="true"></div>
+              <div class="cert-header">
+                <div class="cert-emblem animated-icon-box">
+                  <i data-lucide="network"></i>
+                </div>
+                <div>
+                  <span class="badge-neon font-mono">COURSE COMPLETION CERTIFICATE</span>
+                  <span class="cert-issuer font-mono">ISSUED BY UDEMY</span>
+                </div>
+              </div>
+
+              <h3 class="cert-title">The Complete Computer Networks Course: From Zero to Expert!</h3>
+
+              <p class="cert-desc">
+                Completed comprehensive training covering core computer networking concepts and architecture, strengthening understanding of network communication alongside software and web development coursework.
+              </p>
+
+              <div class="cert-footer">
+                <span class="cert-verified">
+                  <i data-lucide="shield-check" class="icon-sm text-teal"></i>
+                  <span>Verified Udemy Course Completion</span>
+                </span>
+                <span class="font-mono text-teal">COMPUTER NETWORKS</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Soft Skills & Languages Card -->
+          <div class="col-lg-5 gs-reveal-right">
+            <article class="cert-card tilt-card glass-panel h-100" data-tilt-max="7">
+              <div class="tilt-glow"></div>
+              <div class="cert-header">
+                <div class="cert-emblem animated-icon-box">
+                  <i data-lucide="sparkles"></i>
+                </div>
+                <div>
+                  <span class="badge-neon font-mono">INTERPERSONAL &amp; COMMUNICATION</span>
+                  <span class="cert-issuer font-mono">SOFT SKILLS &amp; LANGUAGES</span>
+                </div>
+              </div>
+
+              <h3 class="cert-title">Collaboration &amp; Multilingual Profile</h3>
+
+              <div class="profile-matrix-group">
+                <span class="mini-label font-mono">SOFT SKILLS</span>
+                <div class="tag-cloud">
+                  <span class="tech-chip">Problem-Solving</span>
+                  <span class="tech-chip">Communication</span>
+                  <span class="tech-chip">Teamwork</span>
+                  <span class="tech-chip">Adaptability</span>
+                  <span class="tech-chip">Time Management</span>
+                  <span class="tech-chip">Quick Learning</span>
+                </div>
+              </div>
+
+              <div class="profile-matrix-group mt-3">
+                <span class="mini-label font-mono">LANGUAGES FLUENT IN</span>
+                <div class="tag-cloud">
+                  <span class="tech-chip subtle">English</span>
+                  <span class="tech-chip subtle">Kannada</span>
+                  <span class="tech-chip subtle">Tamil</span>
+                  <span class="tech-chip subtle">Hindi</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         CONTACT SECTION (No Fake Form)
+    ==================================================== -->
+    <section id="contact" class="section-padding section-observer" aria-labelledby="contactHeading">
+      <div class="container-xxl">
+        <div class="contact-banner glass-panel gs-reveal">
+          <div class="contact-banner-glow" aria-hidden="true"></div>
+          <div class="section-header text-center mx-auto mb-5">
+            <span class="section-eyebrow scramble-text font-mono" data-text="// 07. GET IN TOUCH">// 07. GET IN TOUCH</span>
+            <h2 id="contactHeading" class="section-title word-reveal">Let&rsquo;s Connect &amp; Build Practical Software</h2>
+            <p class="section-subtitle mx-auto">
+              Open to internships, entry-level software engineering roles, and collaborative tech projects in Python, Flask, Java, and web development.
+            </p>
+            <div class="section-underline mx-auto"></div>
+          </div>
+
+          <div id="contactCardsGrid" class="row gy-4 justify-content-center">
+            <!-- Email Card -->
+            <div class="col-lg-4 col-md-6 gs-stagger-contact">
+              <article class="contact-card tilt-card glass-panel h-100" data-tilt-max="8">
+                <div class="tilt-glow"></div>
+                <div class="contact-icon-wrap animated-icon-box">
+                  <i data-lucide="mail"></i>
+                </div>
+                <span class="contact-label font-mono">DIRECT EMAIL</span>
+                <h3 class="contact-value">padmaapriyaa988@gmail.com</h3>
+                <div class="contact-card-actions">
+                  <a href="mailto:padmaapriyaa988@gmail.com" class="btn-primary-neon btn-sm-custom magnetic-btn ripple-btn">
+                    <i data-lucide="send" class="icon-xs"></i>
+                    <span>Send Email</span>
+                  </a>
+                  <button type="button" class="btn-secondary-glass btn-sm-custom copy-email-trigger magnetic-btn ripple-btn" data-copy="padmaapriyaa988@gmail.com">
+                    <i data-lucide="copy" class="icon-xs"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Phone Card -->
+            <div class="col-lg-4 col-md-6 gs-stagger-contact">
+              <article class="contact-card tilt-card glass-panel h-100" data-tilt-max="8">
+                <div class="tilt-glow"></div>
+                <div class="contact-icon-wrap animated-icon-box">
+                  <i data-lucide="phone-call"></i>
+                </div>
+                <span class="contact-label font-mono">PHONE</span>
+                <h3 class="contact-value">+91 7676379682</h3>
+                <div class="contact-card-actions">
+                  <a href="tel:+917676379682" class="btn-primary-neon btn-sm-custom magnetic-btn ripple-btn">
+                    <i data-lucide="phone" class="icon-xs"></i>
+                    <span>Call Direct</span>
+                  </a>
+                  <button type="button" class="btn-secondary-glass btn-sm-custom copy-phone-trigger magnetic-btn ripple-btn" data-copy="7676379682">
+                    <i data-lucide="copy" class="icon-xs"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Resume Download & Location Card -->
+            <div class="col-lg-4 col-md-12 gs-stagger-contact">
+              <article class="contact-card tilt-card glass-panel h-100" data-tilt-max="8">
+                <div class="tilt-glow"></div>
+                <div class="contact-icon-wrap animated-icon-box">
+                  <i data-lucide="file-text"></i>
+                </div>
+                <span class="contact-label font-mono">CURRICULUM VITAE &bull; BENGALURU</span>
+                <h3 class="contact-value">Padmapriya_M_Resume.pdf</h3>
+                <div class="contact-card-actions">
+                  <a href="assets/resume/resume.pdf" download="Padmapriya_M_Resume.pdf" class="btn-primary-neon btn-sm-custom magnetic-btn ripple-btn">
+                    <i data-lucide="download" class="icon-xs"></i>
+                    <span>Download PDF</span>
+                  </a>
+                  <a href="assets/resume/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass btn-sm-custom magnetic-btn ripple-btn">
+                    <i data-lucide="external-link" class="icon-xs"></i>
+                    <span>View PDF</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Dynamic Optional Social Profiles Container (populated if configured in script.js) -->
+          <div id="contactExtraSocials" class="contact-extra-socials d-none"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================
+       FOOTER
+  ==================================================== -->
+  <footer class="site-footer">
+    <div class="container-xxl">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-hex"><span class="brand-initials">PM</span></span>
+          <div>
+            <p class="footer-name mb-0">Padmapriya M</p>
+            <p class="footer-tagline font-mono mb-0">BCA Student &bull; Aspiring IT Professional &bull; Bengaluru</p>
+          </div>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer Quick Links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#home" class="back-to-top magnetic-btn" aria-label="Back to top" title="Back to top">
+          <i data-lucide="arrow-up"></i>
+        </a>
+      </div>
+
+      <div class="footer-bottom font-mono">
+        <span>&copy; <span id="currentYear">2026</span> Padmapriya M. All rights reserved.</span>
+        <span>Built with Three.js, GSAP &amp; Glassmorphism UI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================
+       PROJECT DETAILS MODAL
+  ==================================================== -->
+  <div id="projectModal" class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle" aria-hidden="true">
+    <div id="projectModalBackdrop" class="project-modal-backdrop"></div>
+    <div class="project-modal-dialog glass-panel">
+      <button id="projectModalClose" type="button" class="modal-close-btn" aria-label="Close project details">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="modal-media-header">
+        <img id="modalProjectImage" src="assets/images/project-invoice-system.jpg" alt="" class="modal-project-img" />
+        <span id="modalProjectCategory" class="badge-neon font-mono modal-category-badge"></span>
+      </div>
+
+      <div class="modal-content-body">
+        <h3 id="modalProjectTitle" class="modal-title"></h3>
+        <p id="modalProjectSummary" class="modal-summary"></p>
+
+        <div class="modal-details-grid">
+          <div class="modal-detail-box">
+            <h4 class="font-mono"><i data-lucide="layers" class="icon-xs text-teal"></i> KEY HIGHLIGHTS</h4>
+            <ul id="modalProjectHighlights" class="modal-highlights-list"></ul>
+          </div>
+          <div class="modal-detail-box">
+            <h4 class="font-mono"><i data-lucide="cpu" class="icon-xs text-teal"></i> ARCHITECTURE &amp; FLOW</h4>
+            <p id="modalProjectArchitecture" class="mb-0"></p>
+          </div>
+        </div>
+
+        <div class="modal-tech-section">
+          <span class="mini-label font-mono">TECHNOLOGIES USED</span>
+          <div id="modalProjectTech" class="tag-cloud"></div>
+        </div>
+
+        <div id="modalProjectLinks" class="modal-links-footer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="toast-notification glass-panel" role="status" aria-live="polite" aria-hidden="true">
+    <i data-lucide="check-circle-2" class="icon-sm text-teal"></i>
+    <span id="toastMessage">Copied to clipboard!</span>
+  </div>
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous" defer></script>
+
+  <!-- Portfolio Application Scripts -->
+  <script src="js/three-scene.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
